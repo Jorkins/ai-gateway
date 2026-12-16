@@ -1,0 +1,68 @@
+server_port: 8080
+enable_metrics: true
+enable_admin: true
+
+database_url: "root:root@tcp(mysql:3306)/ai_gateway?charset=utf8mb4&parseTime=True&loc=Local"
+redis_url: "redis:6379"
+
+langfuse:
+  public_key: ""
+  secret_key: ""
+  host: "http://langfuse:3000"
+
+model_list:
+  - alias: enterprise-gpt-4o
+    provider_id: openai
+    upstream_model: gpt-4o
+    protocol: openai
+    input_cost_per_token: 0.000005
+    output_cost_per_token: 0.000015
+    max_concurrent: 100
+    fallback_alias: enterprise-gpt-4o-fallback
+
+  - alias: enterprise-gpt-4o-fallback
+    provider_id: qwen
+    upstream_model: qwen-plus
+    protocol: openai
+    input_cost_per_token: 0.000001
+    output_cost_per_token: 0.000002
+    max_concurrent: 50
+    fallback_alias: enterprise-light
+
+  - alias: enterprise-light
+    provider_id: ollama
+    upstream_model: qwen2.5:7b
+    protocol: openai
+    input_cost_per_token: 0
+    output_cost_per_token: 0
+    max_concurrent: 200
+
+fallback_strategy:
+  primary_alias: enterprise-gpt-4o
+  fallbacks:
+    - enterprise-gpt-4o-fallback
+    - enterprise-light
+  trigger_on:
+    - 429
+    - 500
+    - 502
+    - 503
+    - 504
+  max_retries: 2
+  backoff_base: 1.0
+  failure_threshold: 5
+  cooldown_seconds: 60
+  half_open_max_req: 3
+
+rate_limiting:
+  strategy: redis_lua
+  redis_url: redis:6379
+  window_seconds: 60
+
+concurrency:
+  model_max_concurrent:
+    enterprise-gpt-4o: 100
+    enterprise-gpt-4o-fallback: 50
+    enterprise-light: 200
+  tenant_max_concurrent: 10
+  queue_timeout_seconds: 30
