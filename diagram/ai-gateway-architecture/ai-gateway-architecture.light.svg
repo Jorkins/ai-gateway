@@ -50,8 +50,8 @@
   <rect width="1400" height="1000" fill="#ffffff"/>
 
   <!-- Title -->
-  <text x="20" y="30" fill="#1a1a2e" font-size="18" font-weight="bold">Aegis AI Gateway Architecture</text>
-  <text x="20" y="50" fill="#4a5568" font-size="12">Control Plane + Data Plane · OpenAI Compatible · Token Rate Limiting · Circuit Breaker · Semantic Cache</text>
+  <text x="20" y="30" fill="#1a1a2e" font-size="18" font-weight="bold">企业级 AI 大模型网关架构</text>
+  <text x="20" y="50" fill="#4a5568" font-size="12">控制面 + 数据面 · OpenAI 兼容协议 · Token 限流 · 熔断降级 · 语义缓存</text>
 
   <!-- Layer 1: Clients -->
   <rect x="40" y="70" width="1320" h="70" rx="8" fill="none" stroke="#d97706" stroke-width="1" stroke-dasharray="6,4"/>
@@ -110,7 +110,7 @@
 
   <rect x="920" y="240" width="240" h="110" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
   <text x="1040" y="256" fill="#1a1a2e" font-size="10" font-weight="bold" text-anchor="middle">Circuit Breaker</text>
-  <text x="1040" y="270" fill="#4a5568" font-size="8" text-anchor="middle">Closed �?Open �?Half-Open</text>
+  <text x="1040" y="270" fill="#4a5568" font-size="8" text-anchor="middle">Closed → Open → Half-Open</text>
   <text x="1040" y="282" fill="#4a5568" font-size="8" text-anchor="middle">429 / 5xx / Timeout</text>
   <text x="1040" y="294" fill="#4a5568" font-size="8" text-anchor="middle">Auto Fallback</text>
   <text x="1040" y="306" fill="#4a5568" font-size="8" text-anchor="middle">Backup Models</text>
