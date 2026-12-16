@@ -1,6 +1,6 @@
 # Aegis AI Gateway (Go 语言实现)
 
-参考 LiteLLM、Higress、APISIX AI、Kong AI Gateway 及 ParaView AI 网关等开源项目，使用 Go 语言重新构思的标准 AI 大模型网关。
+参考 LiteLLM、Higress、APISIX AI、Kong AI Gateway网关等开源项目，使用 Go 语言重新构思的标准 AI 大模型网关。
 
 ## 核心功能（对齐 ParaView AI 网关 8 大能力）
 
